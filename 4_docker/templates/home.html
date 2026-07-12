@@ -1,0 +1,31 @@
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<nav class="tab-menu">
+    <a href="/home" class="tab">홈</a>
+    <a href="/manage" class="tab">게시판 관리</a>
+    <a href="/change_info?username={{ username }}" class="tab">회원 정보 수정</a>
+	<a href="/logout" class="tab">로그아웃</a>
+	<span class="welcome"><strong>{{ username }}</strong>님, 환영합니다!</span>
+</nav>
+<body>
+<h2>게시판</h2>
+<table class="board">
+    <tr>
+        <th>번호</th>
+        <th>제목</th>
+        <th>작성자</th>
+    </tr>
+	{% for post in posts %}
+	<tr onclick="location.href='/post/{{ post[0] }}'" style="cursor: pointer;">
+		<td>{{ post[0] }}</td>
+		<td>{{ post[1] }}</td>
+		<td>{{ post[2] }}</td>
+	</tr>
+	{% endfor %}
+</table>
+
+<a href="/create_post" id="create-post-btn">글 쓰기</a>
+
+</body>

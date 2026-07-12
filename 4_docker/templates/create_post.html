@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<nav class="tab-menu">
+    <a href="/home" class="tab">홈</a>
+    <a href="/manage" class="tab">게시판 관리</a>
+    <a href="/change_info?username={{ username }}" class="tab">회원 정보 수정</a>
+	<a href="/logout" class="tab">로그아웃</a>
+	<span class="welcome"><strong>{{ username }}</strong>님, 환영합니다!</span>
+</nav>
+	<h2>글 작성</h2>
+    <div class="write-form">        
+        <form action="/create_post" method="POST">
+            <input type="text" name="title" placeholder="제목" required>
+            <textarea name="content" placeholder="내용" rows="10" required></textarea>
+            <button type="submit">글 등록</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

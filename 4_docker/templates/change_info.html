@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 정보 수정</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+	<nav class="tab-menu">
+		<a href="/home" class="tab">홈</a>
+		<a href="/manage" class="tab">게시판 관리</a>
+		<a href="/change_info?username={{ username }}" class="tab">회원 정보 수정</a>
+		<a href="/logout" class="tab">로그아웃</a>
+	</nav>
+
+    <h1>회원 정보 수정</h1>
+    <form action="/change_info" method="post">
+        <label>아이디</label>
+        <input type="text" name="id" value="{{ username }}" readonly><br>
+
+        <label>새 비밀번호</label>
+        <input type="password" name="pw" placeholder="새 비밀번호"><br>
+
+        <label>새 비밀번호 확인</label>
+        <input type="password" name="pw_check" placeholder="새 비밀번호 확인"><br>
+
+        <button type="submit">수정하기</button>
+		<button type="submit" formaction="/delete" id="delete-btn"
+		onclick="return confirm('복구 불가능합니다. 진짜 탈퇴하시겠습니까?')">회원탈퇴</button>
+    </form>
+</body>
+</html>
